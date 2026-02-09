@@ -1,0 +1,169 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: #1a1a2e;
+  color: #eee;
+  min-height: 100vh;
+}
+
+.container {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+h1 {
+  margin-bottom: 20px;
+  color: #fff;
+}
+
+h2 {
+  margin-bottom: 15px;
+  font-size: 1.1rem;
+  color: #aaa;
+}
+
+.error {
+  background: #ff4444;
+  color: white;
+  padding: 10px 15px;
+  border-radius: 6px;
+  margin-bottom: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.error button {
+  background: none;
+  border: none;
+  color: white;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: 20px;
+}
+
+.panel {
+  background: #252545;
+  border-radius: 8px;
+  padding: 20px;
+}
+
+/* Users */
+.user-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.user-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px;
+  background: #303060;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.user-item:hover {
+  background: #404080;
+}
+
+.user-item.selected {
+  background: #5050a0;
+  border: 1px solid #7070c0;
+}
+
+.name {
+  font-weight: 500;
+}
+
+.badge {
+  font-size: 11px;
+  padding: 3px 8px;
+  border-radius: 4px;
+  text-transform: uppercase;
+  background: #444;
+}
+
+.badge.admin {
+  background: #c0392b;
+}
+
+.badge.premium {
+  background: #f39c12;
+  color: #000;
+}
+
+.sub-list {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.sub-card {
+  background: #303060;
+  border-radius: 6px;
+  padding: 15px;
+}
+
+.sub-header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.sub-status {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 12px;
+  color: #aaa;
+}
+
+.status {
+  color: #e74c3c;
+}
+
+.status.active {
+  color: #2ecc71;
+}
+
+button {
+  width: 100%;
+  padding: 10px;
+  border: none;
+  border-radius: 6px;
+  background: #5050a0;
+  color: white;
+  cursor: pointer;
+  font-weight: 500;
+  transition: background 0.15s;
+}
+
+button:hover {
+  background: #6060b0;
+}
+
+.empty,
+.loading {
+  color: #888;
+  text-align: center;
+  padding: 30px;
+}
+
+@media (max-width: 700px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+}

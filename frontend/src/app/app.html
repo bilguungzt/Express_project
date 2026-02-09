@@ -1,0 +1,54 @@
+<div class="container">
+  <h1>Subscription Manager</h1>
+
+  <div *ngIf="error" class="error">
+    {{ error }}
+    <button (click)="error = ''">×</button>
+  </div>
+
+  <div class="layout">
+    <div class="panel">
+      <h2>Users</h2>
+      <div class="user-list">
+        <div 
+          *ngFor="let user of users" 
+          class="user-item"
+          [class.selected]="selectedUser?.id === user.id"
+          (click)="selectUser(user)">
+          <span class="name">{{ user.name }}</span>
+          <span class="badge" [class.admin]="user.role === 'ADMIN'">{{ user.role }}</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>Subscriptions</h2>
+      
+      <div *ngIf="!selectedUser" class="empty">
+        Select a user to view subscriptions
+      </div>
+
+      <div *ngIf="loading" class="loading">Loading...</div>
+
+      <div *ngIf="selectedUser && !loading" class="sub-list">
+        <div *ngFor="let sub of subscriptions" class="sub-card">
+          <div class="sub-header">
+            <span>#{{ sub.id }}</span>
+            <span class="badge" [class.premium]="sub.plan === 'PREMIUM'">{{ sub.plan }}</span>
+          </div>
+          <div class="sub-status">
+            <span>Status:</span>
+            <span class="status" [class.active]="sub.status === 'ACTIVE'">{{ sub.status }}</span>
+          </div>
+          <button (click)="toggleStatus(sub)">
+            {{ sub.status === 'ACTIVE' ? 'Suspend' : 'Activate' }}
+          </button>
+        </div>
+
+        <div *ngIf="subscriptions.length === 0" class="empty">
+          No subscriptions
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
